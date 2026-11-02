@@ -1,0 +1,16 @@
+[package]
+name = "lsnd-installer"
+version = "0.1.0"
+edition = "2024"
+description = "Graphical installer for LuriaSlowNightDOTS; drives ../install.sh"
+license = "GPL-3.0-or-later"
+
+[[bin]]
+name = "lsnd-installer"
+path = "src/main.rs"
+
+[dependencies]
+dioxus = { version = "0.7", features = ["desktop"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["process", "io-util", "sync", "macros", "rt-multi-thread"] }

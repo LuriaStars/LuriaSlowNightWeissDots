@@ -1,0 +1,6 @@
+[Unit]
+Description=Fetch today's sunrise/sunset and schedule caelestia scheme swaps
+
+[Service]
+Type=oneshot
+ExecStart=%h/.local/bin/caelestia-sundown-fetch

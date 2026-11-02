@@ -1,0 +1,9 @@
+# Runtime/machine-specific files apps write into their (symlinked) config folders
+config/fish/fish_variables
+config/caelestia/monitors/
+config/kitty/*.bak
+# yazi remote-storage config can hold credentials
+config/yazi/vfs.toml
+
+# Installer build output
+installer/target/

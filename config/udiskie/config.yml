@@ -1,0 +1,5 @@
+program_options:
+  automount: true
+  notify: true
+  tray: auto          # tray icon only while a removable device is present
+  file_manager: nemo  # "Browse" in notifications/tray opens Nemo

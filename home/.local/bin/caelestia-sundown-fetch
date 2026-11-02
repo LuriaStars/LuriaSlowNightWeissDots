@@ -1,0 +1,71 @@
+#!/usr/bin/env bash
+set -uo pipefail
+
+# Your location (decimal degrees), used only for sunrise/sunset times. Set it in
+# ~/.config/caelestia-sundown/location as two lines: LAT="..." and LON="..."
+# (install.sh writes it for you). Without it, the fixed fallback times below are used.
+LAT="0.0"
+LON="0.0"
+LOCATION_FILE="${XDG_CONFIG_HOME:-$HOME/.config}/caelestia-sundown/location"
+[ -f "$LOCATION_FILE" ] && . "$LOCATION_FILE"
+FALLBACK_SUNRISE="08:00"
+FALLBACK_SUNSET="19:00"
+
+STATE_DIR="$HOME/.local/state/caelestia-sundown"
+LOG="$STATE_DIR/fetch.log"
+mkdir -p "$STATE_DIR"
+
+log() {
+    echo "$(date -Iseconds) $*" >> "$LOG"
+}
+
+sunrise=""
+sunset=""
+
+if [ -f "$LOCATION_FILE" ]; then
+    response=$(curl -fsS --max-time 10 \
+        "https://api.open-meteo.com/v1/forecast?latitude=${LAT}&longitude=${LON}&daily=sunrise,sunset&timezone=auto&forecast_days=1" \
+        2>>"$LOG")
+    curl_status=$?
+else
+    # No location set: 0,0 would give the wrong times, so go straight to the fallback
+    log "no location file at $LOCATION_FILE"
+    response=""
+    curl_status=1
+fi
+
+if [[ $curl_status -eq 0 && -n "$response" ]]; then
+    sunrise=$(jq -r '.daily.sunrise[0] // empty' <<<"$response" 2>>"$LOG" | grep -oE '[0-9]{2}:[0-9]{2}$')
+    sunset=$(jq -r '.daily.sunset[0] // empty' <<<"$response" 2>>"$LOG" | grep -oE '[0-9]{2}:[0-9]{2}$')
+else
+    log "curl failed (exit $curl_status)"
+fi
+
+if [[ ! "$sunrise" =~ ^[0-9]{2}:[0-9]{2}$ ]]; then
+    log "sunrise missing/invalid ('$sunrise'), falling back to $FALLBACK_SUNRISE"
+    sunrise="$FALLBACK_SUNRISE"
+fi
+
+if [[ ! "$sunset" =~ ^[0-9]{2}:[0-9]{2}$ ]]; then
+    log "sunset missing/invalid ('$sunset'), falling back to $FALLBACK_SUNSET"
+    sunset="$FALLBACK_SUNSET"
+fi
+
+echo "$sunrise" > "$STATE_DIR/sunrise"
+echo "$sunset" > "$STATE_DIR/sunset"
+
+systemd-run --user --collect \
+    --unit=caelestia-sundown-sunrise \
+    --description="Caelestia scheme swap: day (gruvbox soft) at sunrise" \
+    --on-calendar="*-*-* ${sunrise}:00" \
+    "$HOME/.local/bin/caelestia-scheme-day" \
+    >>"$LOG" 2>&1
+
+systemd-run --user --collect \
+    --unit=caelestia-sundown-sunset \
+    --description="Caelestia scheme swap: night (catppuccin macchiato) at sunset" \
+    --on-calendar="*-*-* ${sunset}:00" \
+    "$HOME/.local/bin/caelestia-scheme-night" \
+    >>"$LOG" 2>&1
+
+log "scheduled sunrise=$sunrise sunset=$sunset"

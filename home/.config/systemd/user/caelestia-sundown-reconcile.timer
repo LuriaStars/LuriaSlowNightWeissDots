@@ -1,0 +1,10 @@
+[Unit]
+Description=Periodic safety net for caelestia sundown scheme reconciliation
+
+[Timer]
+OnBootSec=2min
+OnUnitActiveSec=15min
+Persistent=true
+
+[Install]
+WantedBy=timers.target

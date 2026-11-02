@@ -1,0 +1,28 @@
+[Unit]
+Description=mpvpaper live wallpaper (all outputs)
+After=graphical-session.target
+
+[Service]
+Type=simple
+# Defaults; the real values come from ~/.config/mpvpaper/env, written by the
+# Video wallpaper controls in Nexus > Wallpaper & style (outside the repo).
+# VAAPI_DEVICE is the GPU that drives your monitors: see `ls /dev/dri/`.
+Environment=ENABLED=1
+Environment=WALLPAPER=%h/Pictures/Wallpapers/cosmic_long.mp4
+Environment=VAAPI_DEVICE=/dev/dri/renderD128
+EnvironmentFile=-%h/.config/mpvpaper/env
+# Off or no video: skip quietly instead of failing and retrying
+ExecCondition=/bin/sh -c '[ "$$ENABLED" = 1 ] && [ -f "$$WALLPAPER" ]'
+# No path: systemd looks in /usr/local/bin before /usr/bin, so a self-built
+# mpvpaper there is used over the AUR package
+ExecStart=mpvpaper -p -o "loop no-audio panscan=1.0 vf=fps=15 hwdec=vaapi vaapi-device=${VAAPI_DEVICE}" ALL ${WALLPAPER}
+Restart=on-failure
+RestartSec=2
+# mpvpaper leaks memory over time; at this ceiling the kernel kills it and
+# systemd restarts it fresh. Nexus > Wallpaper & style changes it with
+# `systemctl --user set-property` (saved in ~/.config/systemd/user.control/).
+MemoryMax=1G
+MemorySwapMax=0
+
+[Install]
+WantedBy=graphical-session.target

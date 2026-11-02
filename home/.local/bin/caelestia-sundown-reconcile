@@ -1,0 +1,44 @@
+#!/usr/bin/env bash
+set -uo pipefail
+
+STATE_DIR="$HOME/.local/state/caelestia-sundown"
+LOG="$STATE_DIR/reconcile.log"
+mkdir -p "$STATE_DIR"
+
+log() {
+    echo "$(date -Iseconds) $*" >> "$LOG"
+}
+
+sunrise_file="$STATE_DIR/sunrise"
+sunset_file="$STATE_DIR/sunset"
+
+stale=1
+if [[ -f "$sunrise_file" && -f "$sunset_file" ]]; then
+    age=$(( $(date +%s) - $(stat -c %Y "$sunrise_file") ))
+    [[ $age -lt 72000 ]] && stale=0
+fi
+
+if [[ $stale -eq 1 ]]; then
+    log "state missing/stale, refreshing before reconciling"
+    "$HOME/.local/bin/caelestia-sundown-fetch"
+fi
+
+sunrise=$(cat "$sunrise_file" 2>/dev/null || echo "08:00")
+sunset=$(cat "$sunset_file" 2>/dev/null || echo "19:00")
+now=$(date +%H:%M)
+
+if [[ "$now" > "$sunrise" && "$now" < "$sunset" ]]; then
+    desired="day"
+else
+    desired="night"
+fi
+
+current=$(caelestia scheme get 2>/dev/null | awk -F': ' '/[[:space:]]Name:/{n=$2} /Flavour:/{f=$2} END{print n"/"f}')
+
+if [[ "$desired" == "day" && "$current" != "gruvbox/soft" ]]; then
+    log "now=$now sunrise=$sunrise sunset=$sunset current=$current -> switching to day"
+    "$HOME/.local/bin/caelestia-scheme-day"
+elif [[ "$desired" == "night" && "$current" != "catppuccin/macchiato" ]]; then
+    log "now=$now sunrise=$sunrise sunset=$sunset current=$current -> switching to night"
+    "$HOME/.local/bin/caelestia-scheme-night"
+fi

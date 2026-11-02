@@ -1,0 +1,19 @@
+[flavor]
+use = "flexoki-dark"
+
+
+[manager]
+border_style  = { fg = "#d18616" }
+border_symbol = "│"
+cwd = { fg = "#FFFCF0", bold = true } #lo que maneja el color de los archivos/carpeta en lista
+hovered = { fg = "#101010", bg = "#d18616", bold = true }  #el archivo donde uno esta parado
+preview = { bg = "#1c1616" }
+
+[filetype]
+rules = [{ url = "*", fg = "#FFFCF0" } 
+]
+
+[preview]
+#background = { bg = "#1c1616" }  #para que no se queme tanto el texto mirando codigo en el panel de preview
+#syntect_theme = ""
+#bg =

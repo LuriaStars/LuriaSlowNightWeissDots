@@ -1,0 +1,10 @@
+[Unit]
+Description=Daily trigger for caelestia sundown scheme scheduler
+
+[Timer]
+OnCalendar=*-*-* 00:05:00
+Persistent=true
+RandomizedDelaySec=60
+
+[Install]
+WantedBy=timers.target

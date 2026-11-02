@@ -1,0 +1,2 @@
+#!/usr/bin/env bash
+exec caelestia scheme set -n gruvbox -f soft -m dark -v tonalspot --notify

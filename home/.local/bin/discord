@@ -1,0 +1,7 @@
+#!/bin/sh
+# Force Discord onto XWayland so its global keybinds (PTT/mute/deafen) work.
+# XDG_SESSION_TYPE drives Electron's ozone auto-detect and is inherited by the
+# updater's self-relaunch; the flag is a second layer for this launch.
+# Shadows /usr/bin/discord via PATH so caelestia's `toggle communication` uses it too.
+export XDG_SESSION_TYPE=x11
+exec /usr/bin/discord --ozone-platform=x11 "$@"

@@ -1,0 +1,6 @@
+[Unit]
+Description=Reconcile caelestia scheme against today's sunrise/sunset
+
+[Service]
+Type=oneshot
+ExecStart=%h/.local/bin/caelestia-sundown-reconcile

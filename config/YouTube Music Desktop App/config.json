@@ -1,0 +1,64 @@
+{
+	"metadata": {
+		"version": 1
+	},
+	"general": {
+		"disableHardwareAcceleration": false,
+		"hideToTrayOnClose": true,
+		"showNotificationOnSongChange": true,
+		"startOnBoot": false,
+		"startMinimized": false
+	},
+	"appearance": {
+		"alwaysShowVolumeSlider": true,
+		"customCSSEnabled": false,
+		"customCSSPath": null,
+		"zoom": "80",
+		"trayIconStyle": 0
+	},
+	"playback": {
+		"continueWhereYouLeftOff": true,
+		"continueWhereYouLeftOffPaused": false,
+		"enableSpeakerFill": true,
+		"progressInTaskbar": true,
+		"ratioVolume": true
+	},
+	"integrations": {
+		"companionServerEnabled": false,
+		"companionServerAuthTokens": null,
+		"companionServerCORSWildcardEnabled": false,
+		"discordPresenceEnabled": true,
+		"lastFMEnabled": false
+	},
+	"shortcuts": {
+		"playPause": "",
+		"next": "",
+		"previous": "",
+		"thumbsUp": "",
+		"thumbsDown": "",
+		"volumeUp": "",
+		"volumeDown": ""
+	},
+	"state": {
+		"lastUrl": "https://music.youtube.com/",
+		"lastPlaylistId": "",
+		"lastVideoId": "",
+		"windowBounds": null,
+		"windowMaximized": false
+	},
+	"lastfm": {
+		"api_key": "2a69bcf769a7a28a8bf2f6a5100accad",
+		"secret": "46eea23770a459a49eb4d26cbf46b41c",
+		"token": null,
+		"sessionKey": null,
+		"scrobblePercent": 50
+	},
+	"developer": {
+		"enableDevTools": false
+	},
+	"__internal__": {
+		"migrations": {
+			"version": "2.0.12"
+		}
+	}
+}
