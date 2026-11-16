@@ -53,7 +53,7 @@ hl.bind("SUPER + mouse_up", hl.dsp.focus({ workspace = "+1" }), { description = 
 hl.bind(vars.kbPrevWs, hl.dsp.focus({ workspace = "-1" }), { description = "Workspaces: Go to previous workspace", repeating = true })
 hl.bind(vars.kbNextWs, hl.dsp.focus({ workspace = "+1" }), { description = "Workspaces: Go to next workspace", repeating = true })
 hl.bind("SUPER + Page_Up", hl.dsp.focus({ workspace = "-1" }), { description = "Workspaces: Go to previous workspace", repeating = true })
-hl.bind("SUPER + Page_down", hl.dsp.focus({ workspace = "+1" }), { description = "Workspaces: Go to next workspace", repeating = true })
+hl.bind("SUPER + Page_Down", hl.dsp.focus({ workspace = "+1" }), { description = "Workspaces: Go to next workspace", repeating = true })
 
 -- Go to workspace group -1/+1
 hl.bind("CTRL + SUPER + mouse_down", hl.dsp.focus({ workspace = "-10" }), { description = "Workspaces: Go to previous workspace group" })
@@ -104,8 +104,10 @@ hl.bind(vars.kbMoveWindow, hl.dsp.window.drag(), { description = "Windows: Drag 
 hl.bind("SUPER + mouse:273", hl.dsp.window.resize(), { description = "Windows: Resize window (hold and move)", mouse = true })
 hl.bind(vars.kbResizeWindow, hl.dsp.window.resize(), { description = "Windows: Resize window (hold and move)", mouse = true })
 hl.bind("CTRL + SUPER + Backslash", hl.dsp.window.center(), { description = "Windows: Center window" })
-hl.bind("CTRL + SUPER + ALT + Backslash", hl.dsp.window.resize(fn.resize_by_screen(55, 70)), { description = "Windows: Resize window to 55% x 70% of screen" })
-hl.bind("CTRL + SUPER + ALT + Backslash", hl.dsp.window.center(), { description = "Windows: Center window" })
+hl.bind("CTRL + SUPER + ALT + Backslash", function()
+    hl.dispatch(hl.dsp.window.resize(fn.resize_by_screen(55, 70)))
+    hl.dispatch(hl.dsp.window.center())
+end, { description = "Windows: Resize window to 55% x 70% of screen and center it" })
 hl.bind(vars.kbWindowPip, function()
     local a = hl.get_active_window()
     if a then
