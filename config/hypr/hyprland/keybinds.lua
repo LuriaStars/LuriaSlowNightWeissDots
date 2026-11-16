@@ -52,16 +52,16 @@ hl.bind("SUPER + mouse_down", hl.dsp.focus({ workspace = "-1" }), { description 
 hl.bind("SUPER + mouse_up", hl.dsp.focus({ workspace = "+1" }), { description = "Workspaces: Scroll to next workspace" })
 hl.bind(vars.kbPrevWs, hl.dsp.focus({ workspace = "-1" }), { description = "Workspaces: Go to previous workspace", repeating = true })
 hl.bind(vars.kbNextWs, hl.dsp.focus({ workspace = "+1" }), { description = "Workspaces: Go to next workspace", repeating = true })
-hl.bind("SUPER + Page_Up", hl.dsp.focus({ workspace = "-1" }), { description = "Workspaces: Go to previous workspace", repeating = true })
-hl.bind("SUPER + Page_Down", hl.dsp.focus({ workspace = "+1" }), { description = "Workspaces: Go to next workspace", repeating = true })
+hl.bind("SUPER + Page_Up", hl.dsp.focus({ workspace = "+1" }), { description = "Workspaces: Go to next workspace", repeating = true })
+hl.bind("SUPER + Page_Down", hl.dsp.focus({ workspace = "-1" }), { description = "Workspaces: Go to previous workspace", repeating = true })
 
 -- Go to workspace group -1/+1
 hl.bind("CTRL + SUPER + mouse_down", hl.dsp.focus({ workspace = "-10" }), { description = "Workspaces: Go to previous workspace group" })
 hl.bind("CTRL + SUPER + mouse_up", hl.dsp.focus({ workspace = "+10" }), { description = "Workspaces: Go to next workspace group" })
 
 -- Move window to workspace -1/+1
-hl.bind("SUPER + ALT + Page_Up", hl.dsp.window.move({ workspace = "-1" }), { description = "Workspaces: Move window to previous workspace", repeating = true })
-hl.bind("SUPER + ALT + Page_Down", hl.dsp.window.move({ workspace = "+1" }), { description = "Workspaces: Move window to next workspace", repeating = true })
+hl.bind("SUPER + ALT + Page_Up", hl.dsp.window.move({ workspace = "+1" }), { description = "Workspaces: Move window to next workspace", repeating = true })
+hl.bind("SUPER + ALT + Page_Down", hl.dsp.window.move({ workspace = "-1" }), { description = "Workspaces: Move window to previous workspace", repeating = true })
 hl.bind("SUPER + ALT + mouse_down", hl.dsp.window.move({ workspace = "-1" }), { description = "Workspaces: Move window to previous workspace" })
 hl.bind("SUPER + ALT + mouse_up", hl.dsp.window.move({ workspace = "+1" }), { description = "Workspaces: Move window to next workspace" })
 hl.bind("CTRL + SUPER + SHIFT + right", hl.dsp.window.move({ workspace = "+1" }), { description = "Workspaces: Move window to next workspace", repeating = true })
