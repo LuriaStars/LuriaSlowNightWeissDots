@@ -1,0 +1,38 @@
+#!/bin/sh
+# hyprctl that follows the live Hyprland instance.
+#
+# Processes that outlive a Hyprland restart (herdr/tmux/zellij panes, long-running
+# sessions, AI agents) keep the dead instance's HYPRLAND_INSTANCE_SIGNATURE, and the
+# real hyprctl then fails with "Couldn't connect to .../.socket.sock". If ours is dead
+# or unset, point it at the newest live instance, then run the real hyprctl.
+# An explicit -i/--instance is always respected.
+
+self=$(readlink -f "$0")
+
+# the real hyprctl: the next one on PATH that isn't this script
+real=""
+oldifs=$IFS; IFS=:
+for dir in $PATH; do
+    c="$dir/hyprctl"
+    if [ -x "$c" ] && [ "$(readlink -f "$c")" != "$self" ]; then real=$c; break; fi
+done
+IFS=$oldifs
+[ -n "$real" ] || { echo "hyprctl wrapper: real hyprctl not found on PATH" >&2; exit 127; }
+
+for arg in "$@"; do
+    case $arg in -i|--instance|--instance=*) exec "$real" "$@" ;; esac
+done
+
+rt=${XDG_RUNTIME_DIR:-/run/user/$(id -u)}
+sig=${HYPRLAND_INSTANCE_SIGNATURE:-}
+if [ -z "$sig" ] || [ ! -S "$rt/hypr/$sig/.socket.sock" ]; then
+    # signatures look like <hash>_<start time>_<n>: newest start time first
+    for s in $(ls "$rt/hypr" 2>/dev/null | sort -t_ -k2,2nr); do
+        if [ -S "$rt/hypr/$s/.socket.sock" ]; then
+            HYPRLAND_INSTANCE_SIGNATURE=$s; export HYPRLAND_INSTANCE_SIGNATURE
+            break
+        fi
+    done
+fi
+
+exec "$real" "$@"
