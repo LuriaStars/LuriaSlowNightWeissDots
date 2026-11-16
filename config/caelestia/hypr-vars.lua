@@ -11,7 +11,7 @@ return {
     --   ~/.config/caelestia/hypr-vars.lua (this file)
     --   ~/.config/hypr/hyprland/keybinds.lua
     -- ai              = "",
-    -- kbAI            = "SUPER + KP_0",
+    -- kbAI            = "SUPER + A",
 
     -- Misc
     volumeStep      = 1,
