@@ -54,18 +54,28 @@ fi
 echo "$sunrise" > "$STATE_DIR/sunrise"
 echo "$sunset" > "$STATE_DIR/sunset"
 
+# A transient timer that repeats daily stays loaded after it fires, so creating it
+# again fails with "already loaded" and the old time sticks. Stop the old ones first.
+systemctl --user stop caelestia-sundown-sunrise.timer caelestia-sundown-sunset.timer 2>/dev/null
+
+ok=1
+
 systemd-run --user --collect \
     --unit=caelestia-sundown-sunrise \
     --description="Caelestia scheme swap: day (gruvbox soft) at sunrise" \
     --on-calendar="*-*-* ${sunrise}:00" \
     "$HOME/.local/bin/caelestia-scheme-day" \
-    >>"$LOG" 2>&1
+    >>"$LOG" 2>&1 || ok=0
 
 systemd-run --user --collect \
     --unit=caelestia-sundown-sunset \
     --description="Caelestia scheme swap: night (catppuccin macchiato) at sunset" \
     --on-calendar="*-*-* ${sunset}:00" \
     "$HOME/.local/bin/caelestia-scheme-night" \
-    >>"$LOG" 2>&1
+    >>"$LOG" 2>&1 || ok=0
 
-log "scheduled sunrise=$sunrise sunset=$sunset"
+if [ "$ok" -eq 1 ]; then
+    log "scheduled sunrise=$sunrise sunset=$sunset"
+else
+    log "FAILED to schedule sunrise=$sunrise sunset=$sunset (see systemd-run errors above)"
+fi
