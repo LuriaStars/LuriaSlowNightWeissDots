@@ -7,3 +7,16 @@ config/yazi/vfs.toml
 
 # Installer build output
 installer/target/
+
+# KeePass / KeePassXC: databases, key files, lock files, and app config (it records recent database paths).
+# Generic on purpose: never name the actual database here.
+*.kdbx
+*.kdb
+*.kdbx.lock
+.*.kdbx.lock
+*.keyx
+*.key
+keepass*.ini
+keepassxc/
+KeePass.config.xml
+KeePass.config.enforced.xml
