@@ -17,6 +17,12 @@ if [[ -f "$sunrise_file" && -f "$sunset_file" ]]; then
     age=$(( $(date +%s) - $(stat -c %Y "$sunrise_file") ))
     [[ $age -lt 72000 ]] && stale=0
 fi
+# Times from a fallback (failed fetch, e.g. at boot before the network): try the API again
+source=$(cat "$STATE_DIR/source" 2>/dev/null || echo api)
+if [[ $stale -eq 0 && "$source" != "api" && "$source" != "nolocation" ]]; then
+    log "times come from the '$source' fallback, re-fetching"
+    stale=1
+fi
 
 if [[ $stale -eq 1 ]]; then
     log "state missing/stale, refreshing before reconciling"
