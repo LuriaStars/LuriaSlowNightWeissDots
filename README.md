@@ -22,14 +22,27 @@ Hyprland + Caelestia (or Hyprland + Quickshell): answer no to the package set, o
 `--packages=no`, and install anything missing yourself. The shell here needs the `caelestia-shell` package's compiled parts.
 
 **Tested with** (v1.0.0, December 2026): caelestia-shell 2.5.0, quickshell-git `9b0f339`,
-qtengine-git r48, Qt 6.12.1, Hyprland 0.57.2, mpvpaper 1.9. `quickshell-git` and `qtengine-git`
-build from upstream's latest commit, so a newer one may differ from what's tested here.
+qtengine-git r48 (`df169d5`), Qt 6.12.1, Hyprland 0.57.2, mpvpaper 1.9. `quickshell-git` and
+`qtengine-git` build from upstream's latest commit, so a newer one may differ from what's tested
+here. The shell is a fork that lives in this repo (`config/quickshell/caelestia/`), so it keeps
+working even if upstream Caelestia slows down; what can break it is a newer Quickshell. To stay on
+the tested commits, fetch the package (`paru -G quickshell-git`), change its `source=` line to end
+in `#commit=9b0f339` (or `#commit=df169d5` for qtengine-git), and build it with `makepkg -si`.
 
 **After any Qt update, even a patch release (6.12.0 → 6.12.1), rebuild `quickshell-git` and
 `qtengine-git`.** Both use Qt's private API, which isn't stable across releases, and qtengine is the
 Qt platform theme, so it loads into the shell too. Until you rebuild, `quickshell
 --private-check-compat` warns and the shell may crash on its next start. Rebuild before you reboot
 or restart the shell; with paru: `paru -S --rebuild quickshell-git qtengine-git`.
+
+**Security and previews:** with `--yes` or the graphical installer, the install runs without
+confirmations, to give the smoothest, MSI-style experience. That also means AUR packages are built
+without showing you their PKGBUILDs first. You should always have the option to preview, which is
+why there's a dry run: `./install.sh --dry-run` prints every step and changes nothing. If you have
+a security concern, such as a supply-chain attack on the AUR like the one in June 2026, dry run it
+first, and/or run `./install.sh` in a terminal without `--yes`, so your AUR helper shows you the
+diffs to check manually. You can also edit the script yourself. When I know something isn't 100%
+safe, I'll make sure to issue an alert here, and I hope you do too.
 
 **It might take a while:** several packages are compiled from the AUR. Allow about 15 minutes on a recent 8-thread machine and a good connection, longer on slower ones. It's fine to leave it running.
 
