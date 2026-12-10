@@ -2,6 +2,9 @@
 config/fish/fish_variables
 config/caelestia/monitors/
 config/kitty/*.bak
+# Colour scheme caelestia writes on every switch; fresh installs copy scheme/default.lua
+config/hypr/scheme/current.lua
+config/hypr/scheme/current.conf
 # yazi remote-storage config can hold credentials
 config/yazi/vfs.toml
 
