@@ -2,7 +2,7 @@
 
 This directory is a modified copy of [caelestia-shell](https://github.com/caelestia-dots/shell),
 licensed under the GNU General Public License v3.0 (see `LICENSE`). It is based on upstream commit
-`96470e43def69ceb5be106a1e53fa62beeed3fb9` (see `REVISION`, caelestia-shell v2.5.0) and is
+`d999d4878ee4cec134168e60d913714566a8cfa6` (see `REVISION`, caelestia-shell v2.5.0) and is
 distributed under the same licence.
 
 Changes made relative to upstream, 2026-07 to 2026-11:

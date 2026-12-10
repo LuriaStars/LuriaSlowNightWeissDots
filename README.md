@@ -1,5 +1,7 @@
 # LuriaSlowNightDOTS
 
+**v1.0.0**
+
 An Arch Linux desktop built on Hyprland (Lua config) and a customised
 [Caelestia](https://github.com/caelestia-dots/shell) shell, with a day/night colour scheme that
 follows real sunrise and sunset.
@@ -18,6 +20,16 @@ and Caelestia for you. It's tested on a clean Arch container, but not yet on a r
 login, and AUR packages can change or fail to build. The safest start is a machine already running
 Hyprland + Caelestia (or Hyprland + Quickshell): answer no to the package set, or use
 `--packages=no`, and install anything missing yourself. The shell here needs the `caelestia-shell` package's compiled parts.
+
+**Tested with** (v1.0.0, December 2026): caelestia-shell 2.5.0, quickshell-git `9b0f339`,
+qtengine-git r48, Qt 6.12.1, Hyprland 0.57.2, mpvpaper 1.9. `quickshell-git` and `qtengine-git`
+build from upstream's latest commit, so a newer one may differ from what's tested here.
+
+**After any Qt update, even a patch release (6.12.0 → 6.12.1), rebuild `quickshell-git` and
+`qtengine-git`.** Both use Qt's private API, which isn't stable across releases, and qtengine is the
+Qt platform theme, so it loads into the shell too. Until you rebuild, `quickshell
+--private-check-compat` warns and the shell may crash on its next start. Rebuild before you reboot
+or restart the shell; with paru: `paru -S --rebuild quickshell-git qtengine-git`.
 
 **It might take a while:** several packages are compiled from the AUR. Allow about 15 minutes on a recent 8-thread machine and a good connection, longer on slower ones. It's fine to leave it running.
 

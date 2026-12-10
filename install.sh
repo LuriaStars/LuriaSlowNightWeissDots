@@ -223,7 +223,7 @@ FOUNDATION=(git curl jq)
 SESSION=(hyprland xdg-desktop-portal-hyprland xdg-desktop-portal-gtk uwsm polkit-gnome gnome-keyring
          pipewire pipewire-pulse pipewire-alsa pipewire-jack wireplumber)
 RESCUE=(kitty fish foot starship fuzzel fastfetch eza)
-SHELL_PKGS=(quickshell-git caelestia-cli caelestia-shell app2unit qtengine
+SHELL_PKGS=(quickshell-git caelestia-cli caelestia-shell app2unit qtengine-git
             ttf-rubik-vf ttf-cascadia-code-nerd ttf-jetbrains-mono-nerd ttf-material-symbols-variable-git)
 DESKTOP=(bluez bluez-utils blueman udisks2 udiskie wl-clipboard cliphist hyprpicker inotify-tools trash-cli
          xdg-user-dirs nemo obsidian cava btop capitaine-cursors mpv lazygit adw-gtk-theme papirus-icon-theme qt6ct-kde)
