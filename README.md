@@ -1,4 +1,4 @@
-# LuriaSlowNightDOTS
+# Luria Slow Night - Weiss
 
 **v1.0.1**
 
@@ -56,6 +56,11 @@ installer answers sudo for you, so a malicious PKGBUILD built during that instal
 `sudo -A` and act as root, and with root it can read anything, including the password you typed
 into the installer. Treat a graphical install as trusting every PKGBUILD it builds. That's the
 same exposure as `yay --noconfirm` with sudo already unlocked, and it's why the terminal path exists.
+That isn't limited to PKGBUILDs. Any program running as you can do it while the installer window
+is open. That's the usual Linux rule, since a compromised user account can already wait for your
+next `sudo` in a terminal. If you were already infected by malware that is targetting for next sudo
+applications, then that's on you brother, I am sorry, I can only make this so redundant until I
+need to work on a v2 of the installer as stated on the security and preview header.
 You can also edit the script yourself. When I know something isn't 100%
 safe, I'll make sure to issue an alert here, and I hope you do too.
 
