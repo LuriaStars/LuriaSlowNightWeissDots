@@ -35,13 +35,28 @@ Qt platform theme, so it loads into the shell too. Until you rebuild, `quickshel
 --private-check-compat` warns and the shell may crash on its next start. Rebuild before you reboot
 or restart the shell; with paru: `paru -S --rebuild quickshell-git qtengine-git`.
 
+**How I run this:** I stay behind on updates on purpose, and that's what saved me during the AUR
+supply-chain attack in June 2026. Everything here is what I actually run, so if something's
+compromised, I'm likely the first to hit it. But this is my personal setup, not a maintained
+distro: the installer pulls today's packages, not my lag. If you want the same safety margin, pin
+the tested versions above and update when you've checked what changed, like I do. Chances are this
+project will only get one major update, and it's going to be the installer, precisely to get around
+the flaws in how package permissions flow, using HIT (human in the loop) principles. So, just
+letting you know in advance: this is yours to break, and to use at your own risk of installing
+something you haven't reviewed.
+
 **Security and previews:** with `--yes` or the graphical installer, the install runs without
 confirmations, to give the smoothest, MSI-style experience. That also means AUR packages are built
 without showing you their PKGBUILDs first. You should always have the option to preview, which is
 why there's a dry run: `./install.sh --dry-run` prints every step and changes nothing. If you have
 a security concern, such as a supply-chain attack on the AUR like the one in June 2026, dry run it
 first, and/or run `./install.sh` in a terminal without `--yes`, so your AUR helper shows you the
-diffs to check manually. You can also edit the script yourself. When I know something isn't 100%
+diffs to check manually. To be plain about what "without confirmations" means: the graphical
+installer answers sudo for you, so a malicious PKGBUILD built during that install could run
+`sudo -A` and act as root, and with root it can read anything, including the password you typed
+into the installer. Treat a graphical install as trusting every PKGBUILD it builds. That's the
+same exposure as `yay --noconfirm` with sudo already unlocked, and it's why the terminal path exists.
+You can also edit the script yourself. When I know something isn't 100%
 safe, I'll make sure to issue an alert here, and I hope you do too.
 
 **It might take a while:** several packages are compiled from the AUR. Allow about 15 minutes on a recent 8-thread machine and a good connection, longer on slower ones. It's fine to leave it running.

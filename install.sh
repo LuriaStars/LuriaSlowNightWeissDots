@@ -476,7 +476,9 @@ fi
 HERDR="$HOME/.local/bin/herdr"
 if ! command -v herdr >/dev/null && [[ ! -x "$HERDR" ]] &&
     ask herdr "herdr (background terminal server for AI coding agents, https://herdr.dev)?" n; then
-    # Official installer: puts the herdr binary in ~/.local/bin, checksum-verified
+    # Official installer, piped from herdr.dev: puts the binary in ~/.local/bin.
+    # Whatever checks it does happen inside their script; this one trusts the
+    # download as-is (HTTPS only). Opt-in, default no.
     if (( DRY_RUN )); then
         info "would run: curl -fsSL https://herdr.dev/install.sh | sh"
     else
