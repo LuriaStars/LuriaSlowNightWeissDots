@@ -1,6 +1,6 @@
 # LuriaSlowNightDOTS
 
-**v1.0.0**
+**v1.0.1**
 
 An Arch Linux desktop built on Hyprland (Lua config) and a customised
 [Caelestia](https://github.com/caelestia-dots/shell) shell, with a day/night colour scheme that
@@ -41,7 +41,7 @@ compromised, I'm likely the first to hit it. But this is my personal setup, not 
 distro: the installer pulls today's packages, not my lag. If you want the same safety margin, pin
 the tested versions above and update when you've checked what changed, like I do. Chances are this
 project will only get one major update, and it's going to be the installer, precisely to get around
-the flaws in how package permissions flow, using HIT (human in the loop) principles. So, just
+the flaws in how package permissions flow, using HITL (human in the loop) principles. So, just
 letting you know in advance: this is yours to break, and to use at your own risk of installing
 something you haven't reviewed.
 
