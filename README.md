@@ -32,8 +32,9 @@ in `#commit=9b0f339` (or `#commit=df169d5` for qtengine-git), and build it with 
 **After any Qt update, even a patch release (6.12.0 → 6.12.1), rebuild `quickshell-git` and
 `qtengine-git`.** Both use Qt's private API, which isn't stable across releases, and qtengine is the
 Qt platform theme, so it loads into the shell too. Until you rebuild, `quickshell
---private-check-compat` warns and the shell may crash on its next start. Rebuild before you reboot
+--private-check-compat` warns and the shell MAY CRASH on its next start. Rebuild before you reboot
 or restart the shell; with paru: `paru -S --rebuild quickshell-git qtengine-git`.
+You can check shallow changes using the SUPER+CTRL+ALT+R 2 times (not an automatic toggle)
 
 **How I run this:** I stay behind on updates on purpose, and that's what saved me during the AUR
 supply-chain attack in June 2026. Everything here is what I actually run, so if something's
@@ -74,23 +75,25 @@ packages → configs → scripts and services → your location → timers → l
 sudo) → extras (fail2ban, herdr). The repo is also laid out so an AI coding agent can install it
 by hand from this README.
 
-**Trying it in a VM:** under QEMU, use plain `virtio-vga` rather than the 3D `virtio-vga-gl` (virgl): with virgl, Wayland apps fail with EGL errors, so kitty, Nexus and the wallpaper don't appear. Everything runs on the CPU then, so expect it to be slow. Use one virtual screen for the graphical installer (`max_outputs=1`): with two, the window spans both, so its Next button lands on the other screen and clicks miss. Add `vmport=off` to `-machine` if the mouse doesn't work. Your host usually grabs `Super`.
+**Trying it in a VM:** under QEMU, use plain `virtio-vga` [I BEG OF YOU] rather than the 3D `virtio-vga-gl` (virgl): with virgl, Wayland apps fail with EGL errors, so kitty, Nexus and the wallpaper don't appear, blame everything being gpu accelerated nowadays. Everything runs on the CPU then, so expect it to be slow. Use one virtual screen for the graphical installer (`max_outputs=1`): with two, the window spans both, so its Next button lands on the other screen and clicks miss. Add `vmport=off` to `-machine` if the mouse doesn't work. Your host usually grabs `Super`.
 
 ### Graphical installer
 
 `installer/` is a small Dioxus app with the same steps as screens: welcome and system check →
 password → choices → review → install → done. It doesn't do the work itself; it runs
 `install.sh` with your answers as options (the review screen shows the exact command), so the
-two always behave the same.
+two always behave the same. As you'll find out yourself, the installer has kinks that will be
+ironed out on later versions.
 
 ```
 cd installer && cargo build --release && ./target/release/lsnd-installer
 ```
 
-Run it as your normal user, not with sudo. It asks for your password once, checks it without
-counting toward the account lockout after failed logins, keeps it in memory only, and hands it
+RUN IT AS YOUR NORMAL USER, not with sudo. It asks for your password once, checks it without
+counting toward the account lockout after failed logins, keeps it in dyn memory only, and hands it
 to sudo and the AUR helper for the steps that need it. **Dry run** lists every command it would
-run without running any; it isn't a preview of the desktop. Needs `webkit2gtk-4.1`.
+run without running any; it isn't a preview of the desktop. Needs `webkit2gtk-4.1` so you'll have
+to bear with it for now.
 
 ## What's inside
 
@@ -158,7 +161,7 @@ Nexus › Shell › Shortcuts.
 
 ## Notes
 
-- **Day/night scheme:** `caelestia-sundown-fetch` (daily timer) looks up sunrise/sunset from
+- **Day/night scheme (Sundown):** `caelestia-sundown-fetch` (daily timer) looks up sunrise/sunset from
   Open-Meteo and schedules the switch between Gruvbox soft (day) and Catppuccin macchiato (night);
   `caelestia-sundown-reconcile` (every 15 min, and on Hyprland start) catches anything missed.
   Enable with `systemctl --user enable --now caelestia-sundown-fetch.timer caelestia-sundown-reconcile.timer`.
@@ -170,12 +173,14 @@ Nexus › Shell › Shortcuts.
   (`curl -fsSL https://herdr.dev/install.sh | sh`, into `~/.local/bin`) and links
   `config/herdr/config.toml`.
 - **Lights page (optional):** Nexus › Connectivity › Lights controls a Tuya smart bulb through a
-  small local bridge, `bulbd`, which isn't published yet. Without it the page stays idle and says
+  small local bridge, `bulbd`, which isn't published yet and there's no set in stone date for release, but
+  the gist of it, being a bridge between an already paired w/phone bulb. Without it the page stays idle and says
   so. It speaks one JSON object per line on `$XDG_RUNTIME_DIR/bulbd.sock`: `on`, `off`,
   `colour {r,g,b}`, `white {colourtemp, brightness}`, `brightness {value}` (0–100) and `state`.
 - **USB drives:** udiskie notifies you and shows a tray icon only while a drive is plugged in;
   "Browse" opens Nemo. `install.sh` asks whether to automount (under `/run/media/$USER/`) or let
-  you mount each drive yourself, and writes `~/.config/udiskie/config.yml` from the template in
+  you mount each drive yourself (recommended if you got unconventional fs partition tables and want
+  to fully control how everything interacts), and writes `~/.config/udiskie/config.yml` from the template in
   `config/udiskie/` — a local copy, so your choice never changes the repo.
 - **Copied rather than linked:** files apps keep writing your settings into are copied, so your
   changes never land in this repo: caelestia's `shell.json` (Nexus saves settings such as your
@@ -197,6 +202,8 @@ Nexus › Shell › Shortcuts.
   enabled, the installer asks before switching. Set the video in
   `system/sddm/Sugar-Candy/theme.conf` (`Background=`, relative to the theme folder). The bundled
   starfield video, `assets/cosmic_long.mp4`, is AI-generated by the repo author.
+  NOTE: Remember mpvpaper does not hold an auto-clean routine for memory, so to prevent unintended
+  overflows, I would suggest choosing lighter media in the ~10-40mb depending on RAM.
 - **Discord:** `home/.local/bin/discord` forces XWayland so push-to-talk works as a global
   shortcut.
 - **fail2ban (optional):** `system/optional/jail.local` enables the `sshd` jail; only useful if
@@ -208,7 +215,8 @@ Nexus › Shell › Shortcuts.
   built-in day/night pair.
 - **Service checker for Nexus:** a plugin that shows whether what you asked for is really working,
   not just running. A service can report "active" while drawing nothing, as mpvpaper does when it
-  can't get a graphics surface. It would also let the wallpaper fall back to a static image.
+  can't get a graphics surface [thinking of submitting this as an issue on the main caelestia repo.
+  It would also let the wallpaper fall back to a static image.
 - **bulbd bridge:** publish `bulbd` as its own minimal project (`bulbd-bridge`) and integrate it into
   this Caelestia fork, so the Nexus Lights page works out of the box.
 
