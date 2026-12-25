@@ -21,7 +21,7 @@ login, and AUR packages can change or fail to build. The safest start is a machi
 Hyprland + Caelestia (or Hyprland + Quickshell): answer no to the package set, or use
 `--packages=no`, and install anything missing yourself. The shell here needs the `caelestia-shell` package's compiled parts.
 
-**Tested with** (v1.0.0, December 2026): caelestia-shell 2.5.0, quickshell-git `9b0f339`,
+**Tested with** (December 2026): caelestia-shell 2.6.0, caelestia-cli 1.1.4, quickshell-git `9b0f339`,
 qtengine-git r48 (`df169d5`), Qt 6.12.1, Hyprland 0.57.2, mpvpaper 1.9. `quickshell-git` and
 `qtengine-git` build from upstream's latest commit, so a newer one may differ from what's tested
 here. The shell is a fork that lives in this repo (`config/quickshell/caelestia/`), so it keeps
