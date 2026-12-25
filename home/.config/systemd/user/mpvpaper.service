@@ -15,7 +15,9 @@ EnvironmentFile=-%h/.config/mpvpaper/env
 ExecCondition=/bin/sh -c '[ "$$ENABLED" = 1 ] && [ -f "$$WALLPAPER" ]'
 # No path: systemd looks in /usr/local/bin before /usr/bin, so a self-built
 # mpvpaper there is used over the AUR package
-ExecStart=mpvpaper -p -o "quiet msg-level=all=warn,ffmpeg=error loop no-audio panscan=1.0 vf=fps=15 hwdec=vaapi vaapi-device=${VAAPI_DEVICE}" ALL ${WALLPAPER}
+# -p -a full: pause while any window is fullscreen, on any monitor (on Hyprland
+# plain -p keeps playing behind it). Needs mpvpaper 1.9 or newer.
+ExecStart=mpvpaper -p -a full -o "quiet msg-level=all=warn,ffmpeg=error loop no-audio panscan=1.0 vf=fps=15 hwdec=vaapi vaapi-device=${VAAPI_DEVICE}" ALL ${WALLPAPER}
 Restart=on-failure
 RestartSec=2
 # mpvpaper leaks memory over time; at this ceiling the kernel kills it and
