@@ -118,7 +118,7 @@ to bear with it for now.
 ## Apps
 
 **Core:** hyprland, quickshell-git, caelestia-shell + caelestia-cli and their companions, uwsm, sddm, pipewire + wireplumber,
-udisks2 + udiskie, polkit-gnome, gnome-keyring, bluez + blueman (Bluetooth pairing in Nexus needs
+udisks2 + udiskie, hyprpolkitagent, gnome-keyring, bluez + blueman (Bluetooth pairing in Nexus needs
 `blueman-applet`)
 
 **Terminal and shell:** kitty, fish, starship, fastfetch, git + lazygit (fish `g*` / `lg` abbreviations)

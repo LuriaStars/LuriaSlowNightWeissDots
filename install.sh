@@ -220,7 +220,7 @@ step "Packages"
 # in the AUR, so its dependencies are listed here (minus qt5ct-kde: unused here,
 # and it compiles a chain of old KDE 5 libraries).
 FOUNDATION=(git curl jq)
-SESSION=(hyprland xdg-desktop-portal-hyprland xdg-desktop-portal-gtk uwsm polkit-gnome gnome-keyring
+SESSION=(hyprland xdg-desktop-portal-hyprland xdg-desktop-portal-gtk uwsm hyprpolkitagent gnome-keyring
          pipewire pipewire-pulse pipewire-alsa pipewire-jack wireplumber)
 RESCUE=(kitty fish foot starship fuzzel fastfetch eza)
 SHELL_PKGS=(quickshell-git caelestia-cli caelestia-shell app2unit qtengine-git
